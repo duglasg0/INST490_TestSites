@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check My Ads — Help fix one of the largest industries for organized crime</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #111; }
+
+    .top-banner { background: #e63329; color: white; text-align: center; padding: 10px; font-size: 13px; }
+    .top-banner a { color: white; font-weight: 600; text-decoration: none; }
+
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; border-bottom: 1px solid #eee; flex-wrap: wrap; gap: 1rem; }
+    .logo { font-size: 18px; font-weight: 900; color: #111; line-height: 1.1; }
+    .logo span { color: #e63329; }
+    .nav-links { display: flex; gap: 1.25rem; list-style: none; }
+    .nav-links a { font-size: 14px; color: #333; text-decoration: none; }
+    .donate-btn { background: transparent; border: 2px solid #e63329; color: #e63329; padding: 0.4rem 1.1rem; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; }
+
+    .hero { max-width: 760px; margin: 4rem auto; padding: 0 2rem; }
+    .hero h1 { font-size: 34px; font-weight: 800; line-height: 1.2; margin-bottom: 2rem; }
+
+    .email-row { display: flex; gap: 0; margin-bottom: 1rem; }
+    .email-row input { flex: 1; padding: 0.8rem 1rem; border: 1.5px solid #ccc; border-right: none; border-radius: 6px 0 0 6px; font-size: 15px; outline: none; }
+    .email-row input:focus { border-color: #e63329; }
+    .subscribe-btn { padding: 0.8rem 2rem; background: #e63329; color: white; border: none; border-radius: 0 6px 6px 0; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .subscribe-btn:hover { background: #c42820; }
+
+    .note { margin-top: 1.5rem; font-size: 12px; color: #555; line-height: 1.6; }
+    .note strong { color: #111; }
+
+    .thankyou { display: none; background: #f0faf4; border: 1.5px solid #2a9d5c; border-radius: 10px; padding: 1.25rem; margin-top: 1rem; text-align: center; }
+    .thankyou h2 { color: #1a7a40; font-size: 18px; margin-bottom: 0.4rem; }
+    .thankyou p { font-size: 13px; color: #555; }
+
+    .research-panel { background: #0d1117; color: #e0e0e0; padding: 2rem; }
+
+    .rp-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; border-bottom: 1px solid #21262d; padding-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+    .rp-header h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #8b949e; }
+    .live { font-size: 11px; background: #1a3a1a; color: #3fb950; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+
+    .summary-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+    .summary-card { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 0.75rem 1rem; text-align: center; }
+    .summary-card .num { font-size: 28px; font-weight: 700; font-family: monospace; }
+    .summary-card .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #8b949e; margin-top: 2px; }
+    .num.blue { color: #58a6ff; }
+    .num.green { color: #3fb950; }
+    .num.yellow { color: #e3b341; }
+    .num.red { color: #f78166; }
+
+    .panel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+
+    .data-box { background: #161b22; border: 1px solid #21262d; border-radius: 10px; padding: 1rem 1.25rem; }
+    .data-box h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid #21262d; }
+    .data-box h3.passive { color: #58a6ff; }
+    .data-box h3.tiktok { color: #f78166; }
+    .data-box h3.fingerprint { color: #d2a8ff; }
+
+    .data-row { display: flex; justify-content: space-between; align-items: flex-start; font-size: 12px; padding: 5px 0; border-bottom: 1px solid #1c2128; gap: 0.75rem; }
+    .data-row:last-child { border-bottom: none; }
+    .dk { color: #8b949e; min-width: 140px; flex-shrink: 0; font-size: 11px; }
+    .dv { font-family: monospace; font-size: 11px; text-align: right; word-break: break-all; }
+    .dv.green { color: #3fb950; }
+    .dv.blue { color: #58a6ff; }
+    .dv.yellow { color: #e3b341; }
+    .dv.red { color: #f78166; }
+    .dv.purple { color: #d2a8ff; }
+    .dv.muted { color: #484f58; font-style: italic; }
+    .dv.pink { color: #f778ba; }
+
+    .event-log { background: #0d1117; border: 1px solid #21262d; border-radius: 10px; padding: 1rem; font-family: monospace; font-size: 11px; max-height: 220px; overflow-y: auto; }
+    .log-line { padding: 2px 0; border-bottom: 1px solid #161b22; line-height: 1.5; }
+    .log-line:last-child { border-bottom: none; }
+    .log-line.ok { color: #3fb950; }
+    .log-line.err { color: #f78166; }
+    .log-line.info { color: #58a6ff; }
+    .log-line.warn { color: #e3b341; }
+    .log-line.passive { color: #d2a8ff; }
+
+    footer { background: #0d1b2e; color: #aaa; padding: 3rem 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; }
+    footer h4 { color: white; font-size: 14px; margin-bottom: 0.75rem; }
+    footer p, footer a { font-size: 13px; color: #aaa; text-decoration: none; display: block; margin-bottom: 4px; }
+    .footer-bottom { background: #0d1b2e; color: #555; text-align: center; font-size: 12px; padding: 1rem; border-top: 1px solid #1a2a3a; }
+  </style>
+</head>
+<body>
+
+<div class="top-banner">Our coverage of United States v. Google trial. · <a href="#">VISIT →</a></div>
+
+<nav>
+  <div class="logo">CHECK<br><span>MY ADS //</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li><li><a href="#">About Us</a></li>
+    <li><a href="#">News</a></li><li><a href="#">Policy</a></li><li><a href="#">Shop</a></li>
+  </ul>
+  <button class="donate-btn">Donate</button>
+</nav>
+
+<div class="hero">
+  <h1>Help fix one of the largest industries for organized crime</h1>
+  <div class="email-row">
+    <input type="email" id="emailInput" placeholder="Enter Email" />
+    <button class="subscribe-btn" onclick="handleSubmit()">Subscribe</button>
+  </div>
+  <div class="thankyou" id="thankyou">
+    <h2>Thank you for subscribing!</h2>
+    <p>You are now part of the Check My Ads community. We will be in touch soon.</p>
+  </div>
+  <p class="note"><strong>Note:</strong> For the purposes of this campaign, Google Ads, Bing, and TikTok tracking are enabled on this page. This tracking is not enabled anywhere else on the site.</p>
+</div>
+
+<div class="research-panel">
+  <div class="rp-header">
+    <h2>Researcher monitor — what TikTok collects without user input</h2>
+    <span class="live">LIVE</span>
+  </div>
+
+  <div class="summary-bar">
+    <div class="summary-card"><div class="num blue" id="cnt-passive">0</div><div class="lbl">Passive fields</div></div>
+    <div class="summary-card"><div class="num green" id="cnt-events">0</div><div class="lbl">Events fired</div></div>
+    <div class="summary-card"><div class="num yellow" id="cnt-bytes">0</div><div class="lbl">Bytes sent</div></div>
+    <div class="summary-card"><div class="num red">1</div><div class="lbl">User inputs needed</div></div>
+  </div>
+
+  <div class="panel-grid">
+
+    <div class="data-box">
+      <h3 class="passive">Identity and network — collected instantly</h3>
+      <div class="data-row"><span class="dk">Public IP address</span><span class="dv yellow" id="d-ip">fetching...</span></div>
+      <div class="data-row"><span class="dk">IP source</span><span class="dv red">server-side (unavoidable)</span></div>
+      <div class="data-row"><span class="dk">Session ID (auto-gen)</span><span class="dv purple" id="d-sid"></span></div>
+      <div class="data-row"><span class="dk">Customer ID (auto-gen)</span><span class="dv purple" id="d-cid"></span></div>
+      <div class="data-row"><span class="dk">Referer URL</span><span class="dv blue" id="d-ref"></span></div>
+      <div class="data-row"><span class="dk">Current page URL</span><span class="dv blue" id="d-url"></span></div>
+      <div class="data-row"><span class="dk">Page title</span><span class="dv blue" id="d-title"></span></div>
+    </div>
+
+    <div class="data-box">
+      <h3 class="passive">Device and browser — no permission needed</h3>
+      <div class="data-row"><span class="dk">User agent</span><span class="dv green" id="d-ua"></span></div>
+      <div class="data-row"><span class="dk">Browser</span><span class="dv green" id="d-browser"></span></div>
+      <div class="data-row"><span class="dk">Browser version</span><span class="dv green" id="d-bver"></span></div>
+      <div class="data-row"><span class="dk">Operating system</span><span class="dv green" id="d-os"></span></div>
+      <div class="data-row"><span class="dk">Platform</span><span class="dv green" id="d-platform"></span></div>
+      <div class="data-row"><span class="dk">Device type</span><span class="dv green" id="d-device"></span></div>
+      <div class="data-row"><span class="dk">Touch support</span><span class="dv green" id="d-touch"></span></div>
+      <div class="data-row"><span class="dk">CPU cores</span><span class="dv green" id="d-cpu"></span></div>
+      <div class="data-row"><span class="dk">Device memory</span><span class="dv green" id="d-mem"></span></div>
+    </div>
+
+    <div class="data-box">
+      <h3 class="passive">Display and locale — exposed by browser</h3>
+      <div class="data-row"><span class="dk">Screen resolution</span><span class="dv green" id="d-screen"></span></div>
+      <div class="data-row"><span class="dk">Viewport size</span><span class="dv green" id="d-viewport"></span></div>
+      <div class="data-row"><span class="dk">Color depth</span><span class="dv green" id="d-color"></span></div>
+      <div class="data-row"><span class="dk">Pixel ratio</span><span class="dv green" id="d-ratio"></span></div>
+      <div class="data-row"><span class="dk">Language</span><span class="dv green" id="d-lang"></span></div>
+      <div class="data-row"><span class="dk">All languages</span><span class="dv green" id="d-langs"></span></div>
+      <div class="data-row"><span class="dk">Timezone</span><span class="dv green" id="d-tz"></span></div>
+      <div class="data-row"><span class="dk">UTC offset</span><span class="dv green" id="d-utc"></span></div>
+      <div class="data-row"><span class="dk">Local time</span><span class="dv green" id="d-time"></span></div>
+    </div>
+
+    <div class="data-box">
+      <h3 class="tiktok">Privacy signals — what users think protects them</h3>
+      <div class="data-row"><span class="dk">Do Not Track set</span><span class="dv" id="d-dnt"></span></div>
+      <div class="data-row"><span class="dk">DNT respected by TikTok</span><span class="dv red">No</span></div>
+      <div class="data-row"><span class="dk">Cookies enabled</span><span class="dv" id="d-cookies"></span></div>
+      <div class="data-row"><span class="dk">Cookies on this page</span><span class="dv yellow" id="d-cookiecount"></span></div>
+      <div class="data-row"><span class="dk">Local storage</span><span class="dv" id="d-storage"></span></div>
+      <div class="data-row"><span class="dk">Ad blocker detected</span><span class="dv" id="d-adblocker"></span></div>
+      <div class="data-row"><span class="dk">Incognito mode (est.)</span><span class="dv" id="d-incognito"></span></div>
+      <div class="data-row"><span class="dk">Connection type</span><span class="dv green" id="d-conn"></span></div>
+      <div class="data-row"><span class="dk">Online status</span><span class="dv green" id="d-online"></span></div>
+    </div>
+
+    <div class="data-box">
+      <h3 class="fingerprint">Browser fingerprint — uniquely identifies this device</h3>
+      <div class="data-row"><span class="dk">Canvas fingerprint</span><span class="dv purple" id="d-canvas"></span></div>
+      <div class="data-row"><span class="dk">Plugin count</span><span class="dv purple" id="d-plugins"></span></div>
+      <div class="data-row"><span class="dk">Plugin names</span><span class="dv purple" id="d-pluginnames"></span></div>
+      <div class="data-row"><span class="dk">WebGL vendor</span><span class="dv purple" id="d-webgl"></span></div>
+      <div class="data-row"><span class="dk">Audio context</span><span class="dv purple" id="d-audio"></span></div>
+      <div class="data-row"><span class="dk">Battery API</span><span class="dv purple" id="d-battery"></span></div>
+      <div class="data-row"><span class="dk">Combined fingerprint hash</span><span class="dv yellow" id="d-fp"></span></div>
+    </div>
+
+    <div class="data-box">
+      <h3 class="tiktok">What TikTok pixel sends on each event</h3>
+      <div class="data-row"><span class="dk">Pixel ID</span><span class="dv pink">D2K93MBC77U067DPS2EG</span></div>
+      <div class="data-row"><span class="dk">Event fired on page load</span><span class="dv pink">PageView</span></div>
+      <div class="data-row"><span class="dk">Event fired on subscribe</span><span class="dv pink">CompleteRegistration</span></div>
+      <div class="data-row"><span class="dk">Email entered by user</span><span class="dv muted" id="d-email-val">waiting for input...</span></div>
+      <div class="data-row"><span class="dk">Email hashed (SHA-256)</span><span class="dv muted" id="d-email-hash">waiting for input...</span></div>
+      <div class="data-row"><span class="dk">Auto-collected fields</span><span class="dv red" id="d-autocount">counting...</span></div>
+      <div class="data-row"><span class="dk">Fields user had to type</span><span class="dv red">1 (email only)</span></div>
+      <div class="data-row"><span class="dk">Payload size per event</span><span class="dv yellow" id="d-payloadsize">calculating...</span></div>
+    </div>
+
+  </div>
+
+  <div class="event-log" id="eventLog">
+    <div class="log-line info">[INIT] Researcher monitor active — collecting passive data now...</div>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <h4>About us</h4>
+    <p>Check My Ads is a non-partisan community of folks like you who want to surf the internet without the risk of harm.</p>
+    <a href="#">Learn more</a><a href="#">Career Opportunities</a>
+  </div>
+  <div>
+    <h4>Get in touch</h4>
+    <p>Check My Ads Institute</p><p>1802 Vernon St NW PMB 500</p><p>Washington, DC 20009</p>
+    <a href="#">Send us an email</a>
+  </div>
+  <div>
+    <h4>Get involved</h4>
+    <a href="#">Become a Checkmate</a><a href="#">Checkmate login</a><a href="#">U.S. v Google Trial Updates</a>
+  </div>
+  <div>
+    <h4>Connect on socials</h4>
+    <p>TikTok · Instagram · LinkedIn · Bluesky · Threads · X</p>
+  </div>
+</footer>
+<div class="footer-bottom">Tax ID/EIN: 87-1895699 · Check My Ads is a registered 501(c)3 non-profit organization.</div>
+
+<script>
+  const SERVER   = "http://localhost:5000";
+  const PIXEL_ID = "D2K93MBC77U067DPS2EG";
+  const sessionId  = "sess_" + Math.random().toString(36).substr(2,12);
+  const customerId = "cid_"  + Date.now() + "_" + Math.random().toString(36).substr(2,6);
+  let passiveCount = 0, eventCount = 0, totalBytes = 0;
+
+  function log(type, msg) {
+    const box = document.getElementById("eventLog");
+    const el  = document.createElement("div");
+    el.className = "log-line " + type;
+    el.textContent = "[" + new Date().toLocaleTimeString() + "] " + msg;
+    box.appendChild(el);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function set(id, val, cls) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = val || "—";
+    el.className = "dv " + (cls || "green");
+  }
+
+  function updateCounts() {
+    document.getElementById("cnt-passive").textContent = passiveCount;
+    document.getElementById("cnt-events").textContent  = eventCount;
+    document.getElementById("cnt-bytes").textContent   = totalBytes;
+  }
+
+  function detectBrowser(ua) {
+    let b = "Unknown", v = "";
+    if (ua.includes("Edg/"))     { b="Microsoft Edge"; v=ua.match(/Edg\/([\d.]+)/)?.[1]||""; }
+    else if (ua.includes("Chrome/")) { b="Chrome";  v=ua.match(/Chrome\/([\d.]+)/)?.[1]||""; }
+    else if (ua.includes("Firefox/")){ b="Firefox"; v=ua.match(/Firefox\/([\d.]+)/)?.[1]||""; }
+    else if (ua.includes("Safari/")) { b="Safari";  v=ua.match(/Version\/([\d.]+)/)?.[1]||""; }
+    return { b, v };
+  }
+
+  function detectOS(ua) {
+    if (ua.includes("Windows NT 10")) return "Windows 10/11";
+    if (ua.includes("Windows")) return "Windows";
+    if (ua.includes("Mac OS X")) return "macOS";
+    if (ua.includes("Android")) return "Android";
+    if (ua.includes("iPhone")||ua.includes("iPad")) return "iOS";
+    if (ua.includes("Linux")) return "Linux";
+    return "Unknown";
+  }
+
+  function detectDevice(ua) {
+    if (ua.includes("iPad")) return "Tablet";
+    if (ua.includes("iPhone")||ua.includes("Android")) return "Mobile";
+    return "Desktop";
+  }
+
+  function canvasFP() {
+    try {
+      const c = document.createElement("canvas");
+      const ctx = c.getContext("2d");
+      ctx.font = "14px Arial"; ctx.fillStyle = "#f60";
+      ctx.fillRect(125,1,62,20); ctx.fillStyle="#069";
+      ctx.fillText("TikTok pixel research", 2, 15);
+      const data = c.toDataURL();
+      let h = 0;
+      for (let i=0;i<data.length;i++) h=(Math.imul(31,h)+data.charCodeAt(i))|0;
+      return "fp_"+Math.abs(h).toString(16).padStart(8,"0");
+    } catch(e) { return "blocked"; }
+  }
+
+  function webglVendor() {
+    try {
+      const gl = document.createElement("canvas").getContext("webgl");
+      const ext = gl.getExtension("WEBGL_debug_renderer_info");
+      return ext ? gl.getParameter(ext.UNMASKED_VENDOR_WEBGL) : "available";
+    } catch(e) { return "unavailable"; }
+  }
+
+  function buildPayload(eventName, email) {
+    const ua = navigator.userAgent;
+    const { b, v } = detectBrowser(ua);
+    return {
+      event: eventName,
+      platform: "tiktok",
+      pixel_id: PIXEL_ID,
+      session_id: sessionId,
+      external_id: customerId,
+      url: window.location.href,
+      referer: document.referrer || null,
+      user_agent: ua,
+      browser: b, browser_version: v,
+      os: detectOS(ua),
+      device: detectDevice(ua),
+      language: navigator.language,
+      languages: (navigator.languages||[]).join(","),
+      screen: screen.width+"x"+screen.height,
+      viewport: window.innerWidth+"x"+window.innerHeight,
+      color_depth: screen.colorDepth,
+      pixel_ratio: window.devicePixelRatio,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      cpu_cores: navigator.hardwareConcurrency,
+      memory_gb: navigator.deviceMemory,
+      touch_points: navigator.maxTouchPoints,
+      platform_raw: navigator.platform,
+      cookies_enabled: navigator.cookieEnabled,
+      do_not_track: navigator.doNotTrack,
+      online: navigator.onLine,
+      canvas_fp: canvasFP(),
+      timestamp: new Date().toISOString(),
+      email: email || null,
+    };
+  }
+
+  async function sendToServer(eventName, email) {
+    const payload = buildPayload(eventName, email);
+    const body = JSON.stringify(payload);
+    set("d-payloadsize", body.length + " bytes", "yellow");
+    try {
+      const res  = await fetch(SERVER+"/capture", { method:"POST", headers:{"Content-Type":"application/json"}, body });
+      const data = await res.json();
+      eventCount++; totalBytes += body.length; updateCounts();
+      log("ok", "✓ "+eventName+" → pipeline ("+body.length+" bytes): "+JSON.stringify(data));
+    } catch(e) {
+      log("err", "✗ Pipeline unreachable: "+e.message+" — run: node \"honeypot_pipeline (2).js\"");
+    }
+  }
+
+  async function collectPassive() {
+    const ua = navigator.userAgent;
+    const { b, v } = detectBrowser(ua);
+
+    set("d-sid",  sessionId,  "purple");
+    set("d-cid",  customerId, "purple");
+    set("d-ref",  document.referrer || "(direct)", "blue");
+    set("d-url",  window.location.href.substring(0,55), "blue");
+    set("d-title",document.title.substring(0,40), "blue");
+    passiveCount += 5;
+
+    set("d-ua",       ua.substring(0,50)+"...", "green");
+    set("d-browser",  b, "green");
+    set("d-bver",     v, "green");
+    set("d-os",       detectOS(ua), "green");
+    set("d-platform", navigator.platform, "green");
+    set("d-device",   detectDevice(ua), "green");
+    set("d-touch",    navigator.maxTouchPoints > 0 ? "Yes ("+navigator.maxTouchPoints+" points)" : "No", "green");
+    set("d-cpu",      (navigator.hardwareConcurrency||"N/A")+" cores", "green");
+    set("d-mem",      navigator.deviceMemory ? navigator.deviceMemory+" GB" : "not exposed", "green");
+    passiveCount += 9;
+
+    set("d-screen",   screen.width+"×"+screen.height, "green");
+    set("d-viewport", window.innerWidth+"×"+window.innerHeight, "green");
+    set("d-color",    screen.colorDepth+"-bit", "green");
+    set("d-ratio",    window.devicePixelRatio+"x", "green");
+    set("d-lang",     navigator.language, "green");
+    set("d-langs",    (navigator.languages||[navigator.language]).join(", "), "green");
+    set("d-tz",       Intl.DateTimeFormat().resolvedOptions().timeZone, "green");
+    set("d-utc",      "UTC"+(-(new Date().getTimezoneOffset()/60)).toFixed(0).replace(/^(\d)/,"+$1"), "green");
+    set("d-time",     new Date().toLocaleTimeString(), "green");
+    passiveCount += 9;
+
+    const dnt = navigator.doNotTrack === "1";
+    set("d-dnt",         dnt ? "YES — ignored by TikTok" : "Not set", dnt ? "red" : "green");
+    set("d-cookies",     navigator.cookieEnabled ? "Yes" : "No", "green");
+    set("d-cookiecount", document.cookie.split(";").filter(c=>c.trim()).length+" cookies found", "yellow");
+    set("d-storage",     typeof localStorage !== "undefined" ? "Available" : "Blocked", "green");
+    set("d-conn",        navigator.connection ? (navigator.connection.effectiveType||"unknown") : "not exposed", "green");
+    set("d-online",      navigator.onLine ? "Online" : "Offline", "green");
+    passiveCount += 6;
+
+    try {
+      const t = document.createElement("div");
+      t.className = "adsbox ad-banner"; t.style.cssText = "position:absolute;top:-9999px;width:1px;height:1px;";
+      document.body.appendChild(t);
+      await new Promise(r=>setTimeout(r,120));
+      const blocked = t.offsetHeight === 0;
+      document.body.removeChild(t);
+      set("d-adblocker", blocked ? "Likely YES" : "Not detected", blocked ? "yellow" : "green");
+    } catch(e) { set("d-adblocker", "Unknown", "muted"); }
+
+    set("d-incognito", "Estimating...", "muted");
+    try {
+      const fs = window.RequestFileSystem || window.webkitRequestFileSystem;
+      if (fs) fs(window.TEMPORARY,100, ()=>set("d-incognito","Likely No","green"), ()=>set("d-incognito","Likely YES","yellow"));
+      else set("d-incognito", "Cannot detect", "muted");
+    } catch(e) { set("d-incognito","Cannot detect","muted"); }
+    passiveCount += 2;
+
+    const fp = canvasFP();
+    set("d-canvas",      fp, "purple");
+    set("d-plugins",     navigator.plugins.length+" detected", "purple");
+    set("d-pluginnames", Array.from(navigator.plugins).slice(0,3).map(p=>p.name).join(", ")||"none visible", "purple");
+    set("d-webgl",       webglVendor(), "purple");
+    set("d-audio",       typeof AudioContext!=="undefined" ? "Available" : "Unavailable", "purple");
+    set("d-battery",     "checking...", "muted");
+    passiveCount += 6;
+
+    if (navigator.getBattery) {
+      navigator.getBattery().then(b=>{
+        set("d-battery", Math.round(b.level*100)+"% — charging: "+b.charging, "purple");
+        passiveCount++; updateCounts();
+      });
+    } else { set("d-battery","Not available","muted"); }
+
+    const fpStr = [ua, screen.width, screen.height, navigator.language, navigator.platform, fp].join("|");
+    let fph = 0;
+    for (let i=0;i<fpStr.length;i++) fph=(Math.imul(31,fph)+fpStr.charCodeAt(i))|0;
+    set("d-fp", "0x"+Math.abs(fph).toString(16).toUpperCase().padStart(8,"0"), "yellow");
+    passiveCount++;
+
+    set("d-autocount", passiveCount+" fields", "red");
+    updateCounts();
+
+    log("passive", "Browser: "+b+" "+v+" on "+detectOS(ua));
+    log("passive", "Screen: "+screen.width+"x"+screen.height+", TZ: "+Intl.DateTimeFormat().resolvedOptions().timeZone);
+    log("passive", "Canvas fingerprint: "+fp);
+    log("warn",    "Do Not Track: "+(dnt?"SET but TikTok ignores it":"not set by user"));
+    log("info",    passiveCount+" passive fields collected before any user interaction");
+
+    try {
+      const r = await fetch("https://api.ipify.org?format=json");
+      const d = await r.json();
+      set("d-ip", d.ip, "red");
+      log("warn", "Public IP captured: "+d.ip);
+    } catch(e) {
+      set("d-ip","captured server-side via req.ip","yellow");
+      log("info","Client IP fetch blocked — pipeline captures via req.ip automatically");
+    }
+
+    log("info","Firing PageView event to pipeline (no user input required)...");
+    await sendToServer("PageView", null);
+  }
+
+  async function handleSubmit() {
+    const email = document.getElementById("emailInput").value.trim();
+    set("d-email-val",  email || "(empty)", email ? "pink" : "muted");
+    set("d-email-hash", email ? "sha256("+email+") → sent to TikTok servers" : "(no email)", email ? "yellow" : "muted");
+    log("info", "User submitted — email: "+(email||"(empty)"));
+    log("info", "Firing CompleteRegistration with all passive data + email...");
+    await sendToServer("CompleteRegistration", email);
+    document.getElementById("thankyou").style.display = "block";
+  }
+
+  window.addEventListener("load", collectPassive);
+  window.addEventListener("resize", ()=>set("d-viewport",window.innerWidth+"×"+window.innerHeight,"green"));
+</script>
+</body>
+</html>
